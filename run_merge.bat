@@ -11,5 +11,7 @@ REM === Merge all ===
 python csv_to_ttl_tournament.py --csv tournament.csv --ontology merged_output.ttl --out merged_output.ttl --base http://example.org/football#
 REM === Merge match ===
 python csv_to_ttl_referee.py --csv referee.csv --ontology merged_output.ttl --out merged_output.ttl --base http://example.org/football#
+REM === Merge match ===
+python csv_to_ttl_match.py --csv match.csv --ontology merged_output.ttl --out merged_output.ttl --base http://example.org/football#
 echo Đã hoàn tất. Kết quả trong file merged.ttl
 pause
