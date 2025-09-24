@@ -1,0 +1,13 @@
+./myenv
+*.csv
+*.ttl
+*.json
+*.xml
+*.html
+*.css
+*.js
+*.pyc
+*.pyo
+*.pyd
+*.pyw
+*.pyz
