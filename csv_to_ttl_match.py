@@ -77,6 +77,7 @@ def main():
         return iri
 
     C_Match = must("Match")
+    C_Club = terms.get("Club") or terms.get("Team")
     P_competition = terms.get("competition")
     P_homeTeam = terms.get("homeTeam")
     P_awayTeam = terms.get("awayTeam")
@@ -93,9 +94,9 @@ def main():
 
     # Create properties if they don't exist in the ontology
     if P_homeTeam is None:
-        P_homeTeam = create_property_if_missing(g, "homeTeam", C_Match, C_Match, EX)
+        P_homeTeam = create_property_if_missing(g, "homeTeam", C_Match, C_Club, EX)
     if P_awayTeam is None:
-        P_awayTeam = create_property_if_missing(g, "awayTeam", C_Match, C_Match, EX)
+        P_awayTeam = create_property_if_missing(g, "awayTeam", C_Match, C_Club, EX)
     if P_score is None:
         P_score = create_property_if_missing(g, "score", C_Match, XSD.string, EX)
     if P_date is None:
@@ -116,9 +117,18 @@ def main():
         # Teams
         home_team = row.get("homeTeam", "").strip()
         away_team = row.get("awayTeam", "").strip()
-        if home_team and away_team:
-            g.add((uri, P_homeTeam, URIRef(EX["team/" + slugify(home_team)])))
-            g.add((uri, P_awayTeam, URIRef(EX["team/" + slugify(away_team)])))
+        if home_team and away_team and C_Club:
+            # Create home team club instance
+            home_club_uri = URIRef(EX["club/" + slugify(home_team)])
+            g.add((home_club_uri, RDF.type, C_Club))
+            g.add((home_club_uri, RDFS.label, Literal(home_team)))
+            g.add((uri, P_homeTeam, home_club_uri))
+            
+            # Create away team club instance
+            away_club_uri = URIRef(EX["club/" + slugify(away_team)])
+            g.add((away_club_uri, RDF.type, C_Club))
+            g.add((away_club_uri, RDFS.label, Literal(away_team)))
+            g.add((uri, P_awayTeam, away_club_uri))
 
         # Score
         home_score = row.get("homeScore", "").strip()

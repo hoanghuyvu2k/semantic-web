@@ -69,7 +69,6 @@ def main():
     C_Coach = must("Coach")
     C_Club = terms.get("Club") or terms.get("Team")
     P_birthDate = terms.get("birthDate")
-    P_playsFor = terms.get("playsFor")
     P_hasCoach = terms.get("hasCoach")
 
     g = Graph()
@@ -93,15 +92,11 @@ def main():
                 g.add((uri, P_birthDate, Literal(dob_clean, datatype=XSD.date)))
 
         team = row.get("teamLabel", "").strip()
-        if team and C_Club:
+        if team and C_Club and P_hasCoach:
             club_uri = URIRef(EX["club/" + slugify(team)])
             g.add((club_uri, RDF.type, C_Club))
             g.add((club_uri, RDFS.label, Literal(team)))
-            # Prefer hasCoach (team has coach), fallback to playsFor (coach works for team)
-            if P_hasCoach:
-                g.add((club_uri, P_hasCoach, uri))
-            elif P_playsFor:
-                g.add((uri, P_playsFor, club_uri))
+            g.add((club_uri, P_hasCoach, uri))
 
         wikidata = as_wikidata_uri(row.get("coach", "").strip())
         if wikidata:
