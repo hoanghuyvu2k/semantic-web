@@ -101,6 +101,8 @@ def main():
         P_score = create_property_if_missing(g, "score", C_Match, XSD.string, EX)
     if P_date is None:
         P_date = create_property_if_missing(g, "date", C_Match, XSD.dateTime, EX)
+    if P_status is None:
+        P_status = create_property_if_missing(g, "status", C_Match, XSD.string, EX)
 
     df = pd.read_csv(args.csv, dtype=str).fillna("")
     for i, row in df.iterrows():
